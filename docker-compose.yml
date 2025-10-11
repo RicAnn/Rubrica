@@ -5,19 +5,20 @@ services:
     build: .
     image: rubrica:latest
     container_name: rubrica-app
-    stdin_open: true
-    tty: true
+    stdin_open: true    # Equivalente a -i (interactive)
+    tty: true          # Equivalente a -t (pseudo-TTY)
     environment:
       - JAVA_OPTS=-Xmx256m
     volumes:
       - rubrica-data:/app/data
     networks:
       - rubrica-network
-    restart: unless-stopped
+    restart: "no"      # Non riavviare automaticamente per app interattive
     labels:
       - "app=rubrica"
       - "version=1.0"
       - "environment=production"
+      - "interactive=true"
 
   # Optional: Add database for future enhancements
   # postgres:

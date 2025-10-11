@@ -30,10 +30,13 @@ RUN javac -d bin src/*.java && \
 # Switch to non-root user
 USER appuser
 
-# Create startup script
+# Create startup script with clear instructions
 RUN echo '#!/bin/bash\n\
 echo "=== Rubrica - Gestione Contatti ==="\n\
+echo "NOTA: Questa applicazione richiede interazione da tastiera"\n\
+echo "Assicurati di aver eseguito: docker run -it --rm rubrica:latest"\n\
 echo "Avvio applicazione console..."\n\
+echo ""\n\
 java -jar Rubrica.jar\n\
 ' > start.sh && chmod +x start.sh
 

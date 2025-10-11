@@ -57,16 +57,27 @@ java -jar Rubrica.jar
 
 ### Esecuzione con Docker
 
+⚠️ **IMPORTANTE**: Questa è un'applicazione **interattiva** che richiede input da tastiera.
+È **OBBLIGATORIO** usare le opzioni `-it` con Docker.
+
 ```bash
 # Build dell'immagine
 docker build -t rubrica:latest .
 
-# Esegui il container
+# ✅ CORRETTO: Esegui con modalità interattiva (OBBLIGATORIO)
 docker run -it --rm rubrica:latest
 
-# Oppure con docker-compose
+# ❌ SBAGLIATO: Senza -it l'app si bloccherà
+docker run rubrica:latest
+
+# Con docker-compose (già configurato correttamente)
 docker-compose up
 ```
+
+**Spiegazione opzioni Docker:**
+- `-i` = Interactive (mantiene STDIN aperto per input)
+- `-t` = pseudo-TTY (emula un terminale)  
+- `--rm` = Rimuove container automaticamente alla fine
 
 ## 🎯 Utilizzo
 
