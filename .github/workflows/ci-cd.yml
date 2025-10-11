@@ -24,7 +24,7 @@ jobs:
       uses: actions/checkout@v4
       
     - name: Set up JDK ${{ matrix.java-version }}
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         java-version: ${{ matrix.java-version }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
@@ -70,7 +70,7 @@ jobs:
         languages: java
         
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
@@ -148,7 +148,7 @@ jobs:
       uses: actions/checkout@v4
       
     - name: Set up JDK
-      uses: actions/setup-java@v4
+      uses: actions/setup-java@v5
       with:
         java-version: ${{ env.JAVA_VERSION }}
         distribution: ${{ env.JAVA_DISTRIBUTION }}
