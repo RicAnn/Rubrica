@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  rubrica:
+    build: .
+    image: rubrica:latest
+    container_name: rubrica-app
+    stdin_open: true
+    tty: true
+    environment:
+      - JAVA_OPTS=-Xmx256m
+    volumes:
+      - rubrica-data:/app/data
+    networks:
+      - rubrica-network
+    restart: unless-stopped
+    labels:
+      - "app=rubrica"
+      - "version=1.0"
+      - "environment=production"
+
+  # Optional: Add database for future enhancements
+  # postgres:
+  #   image: postgres:15-alpine
+  #   container_name: rubrica-db
+  #   environment:
+  #     POSTGRES_DB: rubrica
+  #     POSTGRES_USER: rubrica
+  #     POSTGRES_PASSWORD: ${DB_PASSWORD:-rubrica123}
+  #   volumes:
+  #     - postgres-data:/var/lib/postgresql/data
+  #   networks:
+  #     - rubrica-network
+
+volumes:
+  rubrica-data:
+  # postgres-data:
+
+networks:
+  rubrica-network:
+    driver: bridge

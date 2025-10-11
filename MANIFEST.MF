@@ -1,0 +1,6 @@
+Manifest-Version: 1.0
+Main-Class: App
+Created-By: RicAnn
+Implementation-Title: Rubrica Console
+Implementation-Version: 1.0
+Implementation-Vendor: RicAnn
