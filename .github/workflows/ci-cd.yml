@@ -160,7 +160,7 @@ jobs:
         jar cfm Rubrica-${{ github.event.release.tag_name }}.jar MANIFEST.MF -C bin .
         
     - name: Upload release assets
-      uses: softprops/action-gh-release@v1
+      uses: softprops/action-gh-release@v2
       with:
         files: |
           Rubrica-${{ github.event.release.tag_name }}.jar
